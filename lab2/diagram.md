@@ -1,28 +1,44 @@
 ### Use Case діаграма — Сервіс прокату самокатів
 
 ```mermaid
-flowchart LR
-    Guest(["Гість"])
-    User(["Користувач"])
-    PaymentGateway(["Платіжний шлюз"])
+classDiagram
+    direction LR
 
-    User --o|успадковує| Guest
+    class Guest {
+        <<actor>>
+    }
+    class User {
+        <<actor>>
+    }
+    class PaymentGateway {
+        <<actor>>
+    }
 
-    subgraph System ["Сервіс прокату самокатів"]
-        direction TB
-        UC1(["Перегляд станцій та самокатів"])
-        UC2(["Початок оренди самоката"])
-        UC3(["Завершення поїздки та розрахунок вартості"])
-        UC4(["Надсилання вебхуку статусу оплати"])
-        UC5(["Перегляд історії поїздок"])
-    end
+    User --|> Guest : успадковує
 
-    Guest --- UC1
-    User --- UC2
-    User --- UC3
-    User --- UC5
-    PaymentGateway --- UC4
+    namespace Сервіс_прокату_самокатів {
+        class UC1["UC-1: Перегляд станцій та самокатів"] {
+            <<usecase>>
+        }
+        class UC2["UC-2: Початок оренди самоката"] {
+            <<usecase>>
+        }
+        class UC3["UC-3: Завершення поїздки та розрахунок вартості"] {
+            <<usecase>>
+        }
+        class UC4["UC-4: Надсилання вебхуку статусу оплати"] {
+            <<usecase>>
+        }
+        class UC5["UC-5: Перегляд історії поїздок"] {
+            <<usecase>>
+        }
+    }
 
-    UC2 -.->|"&lt;&lt;include&gt;&gt;"| UC1
-    UC4 -.->|"&lt;&lt;extend&gt;&gt;"| UC3
-```
+    Guest -- UC1
+    User -- UC2
+    User -- UC3
+    User -- UC5
+    PaymentGateway -- UC4
+
+    UC2 ..> UC1 : <<include>>
+    UC4 ..> UC3 : <<extend>>

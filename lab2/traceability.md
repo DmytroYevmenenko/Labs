@@ -9,6 +9,6 @@
 | **FR-05** | UC-3, UC-4 | Помилка оплати при завершенні поїздки | `USER`, `SCOOTER`, `RENTAL` | Covered |
 | **FR-06** | UC-3 | — | `SCOOTER`, `RENTAL` | Covered (UC) |
 | **FR-07** | UC-3 | Зупинка поїздки при критичному розряді батареї | `SCOOTER`, `RENTAL` | Covered |
-| **FR-08** | UC-5 | — | `USER`, `RENTAL` | Uncovered in Gherkin |
+| **FR-08** | UC-5 | — | `USER`, `RENTAL` | Covered (UC) |
 
-Примітка: `FR-01`, `FR-02`, `FR-06` охоплені Use Case і EARS, але окремих Gherkin-сценаріїв у цій версії не мають; `FR-08` поки без Gherkin-сценарію.
+Примітка: `FR-01`, `FR-02`, `FR-06` та `FR-08` охоплені Use Case і EARS-вимогами, але окремих Gherkin-сценаріїв у межах `UC-3` не мають, тому для всіх чотирьох вказано однаковий статус `Covered (UC)`.
