@@ -42,10 +42,15 @@ flowchart TD
     tMerge --> joinNode[JOIN: дочекатися завершення обох паралельних гілок]
     uMerge --> joinNode
 
-    joinNode --> webhookWait[Очікування асинхронного повідомлення paymentWebhook від PaymentGateway]
-    webhookWait --> whCheck{Статус вебхука?}
-    whCheck -- SUCCEEDED --> whOk[BillingService: confirmPaymentReceipt]
-    whCheck -- FAILED --> whFail[BillingService: flagPaymentFailureForRetry]
-    whOk --> endProcess([Кінець процесу])
-    whFail --> endProcess
+    joinNode --> endProcess([Кінець основного процесу])
+
+    endProcess -. Може надійти асинхронно пізніше .-> webhookHandler
+
+    subgraph webhookHandler [Зовнішня подія: асинхронний вебхук від PaymentGateway]
+        whReceive[PaymentGateway надсилає повідомлення paymentWebhook] --> whCheck{Статус платежу у вебхуку?}
+        whCheck -- SUCCEEDED --> whOk[BillingService: confirmPaymentReceipt]
+        whCheck -- FAILED --> whFail[BillingService: flagPaymentFailureForRetry]
+        whOk --> whEnd([Обробку вебхука завершено])
+        whFail --> whEnd
+    end
 ```
