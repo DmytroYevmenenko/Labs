@@ -28,13 +28,15 @@ flowchart TD
         uAltMsg --> uStart
         uSlot -- Так --> uClose[Прив'язати SCOOTER.station_id, записати end_time і total_cost]
         uClose --> uCharge[BillingService надсилає запит chargeUser за збереженим total_cost]
-        uCharge --> uResp{Відповідь PaymentGateway?}
+        uCharge --> uResp{Відповідь PaymentGateway отримана вчасно?}
+        uResp -- Таймаут шлюзу --> uTimeout[Зафіксувати очікування асинхронного вебхука без блокування]
+        uTimeout --> uMerge
         uResp -- Схвалено --> uOk[Повідомити UI: rideCompleted]
         uOk --> uMerge
         uResp -- Відхилено --> uErr[Повідомити UI: showPaymentErrorAndRetryButton]
-        uErr --> uRetry{Користувач повторює оплату?}
+        uErr --> uRetry{Користувач повторює оплату в межах вікна спроби?}
         uRetry -- Так --> uCharge
-        uRetry -- Ні --> uMerge
+        uRetry -- Ні / Час очікування вичерпано --> uMerge
     end
 
     tMerge --> joinNode[JOIN: дочекатися завершення обох паралельних гілок]
